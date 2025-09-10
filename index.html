@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jharkhand Tourism AI Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 sm:p-8 flex justify-center items-start min-h-screen">
+
+    <div class="container bg-gray-800 rounded-2xl shadow-xl">
+        <header class="text-center py-6 border-b border-gray-700 mb-6">
+            <h1 class="text-4xl font-bold text-gray-50">Jharkhand Tourism AI</h1>
+            <p class="mt-2 text-gray-400">Your intelligent travel assistant for the land of forests.</p>
+        </header>
+
+        <!-- Tabs -->
+        <div class="flex mb-6 space-x-4">
+            <button id="tab-itinerary" class="tab-button flex-1 py-3 px-6 rounded-lg font-semibold text-gray-400 transition-colors duration-200 ease-in-out hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800 active">
+                Itinerary Planner
+            </button>
+            <button id="tab-chatbot" class="tab-button flex-1 py-3 px-6 rounded-lg font-semibold text-gray-400 transition-colors duration-200 ease-in-out hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800">
+                Chatbot Assistant
+            </button>
+        </div>
+
+        <!-- Itinerary Planner Section -->
+        <div id="itinerary-section" class="tab-content block">
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label for="interests" class="block text-sm font-medium text-gray-400 mb-1">Interests</label>
+                    <input type="text" id="interests" class="w-full p-3 rounded-lg bg-gray-700 text-gray-100 border-none focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="e.g., Nature, Adventure, Culture, History">
+                </div>
+                <div class="flex space-x-4">
+                    <div class="flex-1">
+                        <label for="duration" class="block text-sm font-medium text-gray-400 mb-1">Duration (Days)</label>
+                        <input type="number" id="duration" class="w-full p-3 rounded-lg bg-gray-700 text-gray-100 border-none focus:ring-2 focus:ring-blue-500 focus:outline-none" value="3">
+                    </div>
+                    <div class="flex-1">
+                        <label for="budget" class="block text-sm font-medium text-gray-400 mb-1">Budget</label>
+                        <select id="budget" class="w-full p-3 rounded-lg bg-gray-700 text-gray-100 border-none focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="generate-itinerary-btn" class="w-full py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800">
+                    Generate Itinerary
+                </button>
+            </div>
+            <div id="itinerary-output" class="itinerary-output">
+                Your personalized itinerary will appear here. Please provide details in the form above.
+            </div>
+        </div>
+
+        <!-- Chatbot Section -->
+        <div id="chatbot-section" class="tab-content hidden">
+            <div class="flex flex-col h-full">
+                <div id="chat-container" class="chat-container flex-grow mb-4">
+                    <div class="flex flex-col">
+                        <div class="message bot-message self-start">
+                            Hello! I am your AI assistant for Jharkhand tourism. How can I help you?
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <select id="language-select" class="p-3 rounded-lg bg-gray-700 text-gray-100 border-none focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                        <option value="en-US">English</option>
+                        <option value="hi-IN">Hindi</option>
+                        <option value="bn-BD">Bengali</option>
+                    </select>
+                    <input type="text" id="chat-input" class="flex-1 p-3 rounded-lg bg-gray-700 text-gray-100 border-none focus:ring-2 focus:ring-blue-500 focus:outline-none" placeholder="Ask me about Jharkhand...">
+                    <button id="send-chat-btn" class="py-3 px-6 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800">
+                        Send
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
